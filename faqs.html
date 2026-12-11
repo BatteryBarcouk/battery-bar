@@ -1,65 +1,555 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Battery Bar - FAQs</title>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-8TQHD6GYP4"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-8TQHD6GYP4');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAQs – Buying a Battery Bar Station | Battery Bar</title>
+  <meta name="description" content="Answers to everything about buying and running a Battery Bar powerbank rental station: price, what's included, earnings, Stripe payouts, delivery and warranty.">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body { font-family: Arial, sans-serif; background: #000; color: #fff; line-height: 1.6; }
-    header { background: #000; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 999; }
-    header h1 { color: white; font-weight: bold; display: flex; align-items: center; gap: 10px; }
-    nav a { color: #00ff5e; margin-left: 20px; text-decoration: none; font-weight: bold; }
-    main { padding: 80px 20px; max-width: 800px; margin: 0 auto; }
-    h1 { color: #00ff5e; text-align: center; margin-bottom: 40px; }
-    .faq { margin-bottom: 30px; }
-    .faq h2 { color: #00ff5e; font-size: 1.2em; }
-    .faq p { margin-top: 5px; }
-    a.back { display: block; text-align: center; margin-top: 40px; color: #00ff5e; text-decoration: underline; }
+
+    header { background: #000; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 999; gap: 20px; }
+    header h1 { display: flex; align-items: center; }
+    header h1 img { width: 400px; max-width: 50vw; height: auto; }
+    nav { display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: 6px 20px; }
+    nav a { color: #00ff5e; text-decoration: none; font-weight: bold; }
+    nav a.nav-buy { background: #00ff5e; color: #000; padding: 8px 20px; border-radius: 30px; white-space: nowrap; }
+    nav a.nav-buy:hover { background: #00e053; }
+
+    main { padding: 60px 20px 90px; max-width: 860px; margin: 0 auto; }
+    .tag { display: inline-block; background: #00ff5e; color: #000; font-weight: bold; font-size: 0.75em; letter-spacing: 0.15em; text-transform: uppercase; padding: 6px 16px; border-radius: 30px; margin-bottom: 16px; }
+    .page-title { font-size: clamp(2em, 5vw, 2.8em); line-height: 1.1; text-transform: uppercase; margin-bottom: 12px; }
+    .page-title span { color: #00ff5e; }
+    .page-sub { color: #aaa; font-size: 1.05em; margin-bottom: 34px; max-width: 600px; }
+    .intro { text-align: center; }
+    .intro .page-sub { margin-left: auto; margin-right: auto; }
+
+    /* ── CHAT ── */
+    .chat { background: #0d0d0d; border: 1px solid #1f1f1f; border-radius: 20px; overflow: hidden; box-shadow: 0 0 60px rgba(0,255,94,0.08), 0 20px 60px rgba(0,0,0,0.6); }
+    .chat-head { display: flex; align-items: center; gap: 12px; padding: 16px 20px; border-bottom: 1px solid #1f1f1f; background: #111; }
+    .chat-avatar { width: 40px; height: 40px; border-radius: 50%; background: #00ff5e; color: #000; display: flex; align-items: center; justify-content: center; font-size: 1.2em; flex-shrink: 0; }
+    .chat-name { font-weight: bold; }
+    .chat-status { font-size: 0.8em; color: #00ff5e; }
+    .chat-status::before { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #00ff5e; margin-right: 6px; vertical-align: middle; }
+    .chat-log { height: 440px; overflow-y: auto; padding: 22px 20px; display: flex; flex-direction: column; gap: 12px; }
+    .msg { max-width: 86%; padding: 12px 16px; border-radius: 16px; font-size: 0.95em; line-height: 1.55; overflow-wrap: anywhere; }
+    .msg.bot { background: #1a1a1a; border: 1px solid #262626; align-self: flex-start; border-bottom-left-radius: 4px; }
+    .msg.user { background: #00ff5e; color: #000; align-self: flex-end; border-bottom-right-radius: 4px; }
+    .msg.ai { white-space: pre-wrap; }
+    .msg a { color: #00ff5e; }
+    .msg ul { margin: 8px 0 0 20px; }
+    .msg li { margin-bottom: 4px; }
+    .msg-cta { display: table; margin-top: 12px; background: #00ff5e; color: #000 !important; padding: 9px 20px; border-radius: 30px; font-weight: bold; text-decoration: none; font-size: 0.82em; text-transform: uppercase; letter-spacing: 0.04em; }
+    .msg-cta:hover { background: #00e053; }
+    .typing { display: flex; gap: 5px; align-items: center; padding: 16px 18px; }
+    .typing i { width: 7px; height: 7px; border-radius: 50%; background: #666; animation: blink 1.2s infinite; }
+    .typing i:nth-child(2) { animation-delay: 0.2s; }
+    .typing i:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes blink { 0%, 80%, 100% { opacity: 0.25; } 40% { opacity: 1; } }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 20px 16px; }
+    .chip { background: transparent; border: 1px solid #00ff5e; color: #00ff5e; border-radius: 30px; padding: 7px 14px; font-size: 0.82em; cursor: pointer; font-family: inherit; transition: background 0.15s, color 0.15s; }
+    .chip:hover { background: #00ff5e; color: #000; }
+    .chat-form { display: flex; gap: 10px; padding: 14px; border-top: 1px solid #1f1f1f; background: #111; }
+    .chat-form input { flex: 1; min-width: 0; background: #000; border: 1px solid #333; color: #fff; padding: 13px 18px; border-radius: 30px; font-size: 16px; font-family: inherit; }
+    .chat-form input:focus { border-color: #00ff5e; outline: none; }
+    .chat-form button { background: #00ff5e; color: #000; border: none; border-radius: 30px; padding: 0 24px; font-weight: bold; cursor: pointer; text-transform: uppercase; letter-spacing: 0.04em; font-family: inherit; }
+    .chat-form button:hover { background: #00e053; }
+
+    /* ── FAQ LIST ── */
+    .faq-section { margin-top: 70px; }
+    .faq-section h2 { color: #00ff5e; text-transform: uppercase; font-size: 1.1em; letter-spacing: 0.08em; margin-bottom: 8px; }
+    .faq { border-bottom: 1px solid #1f1f1f; }
+    .faq summary { cursor: pointer; list-style: none; padding: 18px 40px 18px 0; font-weight: bold; position: relative; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: '+'; position: absolute; right: 6px; top: 12px; color: #00ff5e; font-size: 1.6em; font-weight: normal; transition: transform 0.2s; }
+    .faq[open] summary::after { transform: rotate(45deg); }
+    .faq-a { color: #bbb; padding: 0 0 20px; }
+    .faq-a a { color: #00ff5e; }
+    .faq-a ul { margin: 8px 0 0 20px; }
+    .faq-a .msg-cta { display: none; }
+
+    .buy-band { margin-top: 70px; background: linear-gradient(135deg, #004b91 0%, #00b24f 100%); border-radius: 20px; padding: 40px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
+    .buy-band h2 { text-transform: uppercase; font-size: 1.5em; line-height: 1.2; }
+    .buy-band p { opacity: 0.9; }
+    .buy-band a { display: inline-block; background: #00ff5e; color: #000; padding: 16px 38px; border-radius: 30px; font-weight: bold; text-decoration: none; text-transform: uppercase; letter-spacing: 0.04em; }
+    .buy-band a:hover { background: #00e053; }
+
+    footer { background: #111; padding: 24px 20px; text-align: center; font-size: 0.9em; color: #ccc; }
+    footer a { color: #00ff5e; text-decoration: none; }
+
+    @media (max-width: 768px) {
+      header { padding: 14px 18px; }
+      nav a:not(.nav-buy) { display: none; }
+      main { padding-top: 36px; }
+      .chat-log { height: 60vh; min-height: 340px; }
+      .msg { max-width: 92%; }
+    }
   </style>
 </head>
 <body>
   <header>
-    <h1>BATTERY BAR</span></h1>
+    <h1><a href="index.html"><img src="header.png" alt="Battery Bar"></a></h1>
     <nav>
-      <a href="faqs.html">FAQ's</a>
-      <a href="index.html#contact">Contact Us</a>
+      <a href="index.html">Home</a>
+      <a href="index.html#operator">Become an Operator</a>
+      <a href="station.html" class="nav-buy">Buy a Station</a>
     </nav>
   </header>
 
   <main>
-    <h1>Frequently Asked Questions</h1>
-
-    <div class="faq">
-      <h2>How does the charging station work?</h2>
-      <p>Simply press ‘Start’ on the machine, tap your card, and a Powerbank will pop out ready to use.
-         Once your device is charged you place back the charger.Thats all there is to it.</p>
+    <div class="intro">
+      <span class="tag">Instant answers</span>
+      <h1 class="page-title">Questions? <span>Ask away.</span></h1>
+      <p class="page-sub">Our assistant answers questions about buying and running a Battery Bar station, any time of day.</p>
     </div>
 
-    <div class="faq">
-      <h2>How long can the chargers be used? What can they charge?</h2>
-      <p>The powerbank has the ability to charge 1 device up to 100%. 
-        They contain built in USB-C, Lighting wires and Wireless fast charging suitable for almost all modern phones </p>
+    <div class="chat" id="chat">
+      <div class="chat-head">
+        <div class="chat-avatar">⚡</div>
+        <div>
+          <div class="chat-name">Battery Bar Assistant</div>
+          <div class="chat-status">Online</div>
+        </div>
+      </div>
+      <div class="chat-log" id="chatLog" role="log" aria-live="polite"></div>
+      <div class="chips" id="chips"></div>
+      <form class="chat-form" id="chatForm" autocomplete="off">
+        <input id="chatInput" type="text" maxlength="400" placeholder="e.g. How do I get paid?" aria-label="Type your question">
+        <button type="submit">Send</button>
+      </form>
     </div>
 
-    <div class="faq">
-      <h2>How do you stop chargers being taken?</h2>
-      <p>There is a small deposit fee opened when customers start the transaction. 
-        Once the charger is placed back, the station calculates how long its used for and reverses the remaining amount instantly.
-        Customers are free to take the chargers but will be charged the full deposit</p>
+    <div class="faq-section">
+      <h2>Buying a station</h2>
+      <div id="faq-buying"></div>
+    </div>
+    <div class="faq-section">
+      <h2>Earning &amp; getting paid</h2>
+      <div id="faq-earning"></div>
+    </div>
+    <div class="faq-section">
+      <h2>The station</h2>
+      <div id="faq-station"></div>
     </div>
 
-    <div class="faq">
-      <h2>What if a charger doesn’t come out?</h2>
-      <p>In the unlikely event this happens, contact us through our whatsapp or message us using the contact form on our homepage.</p>
+    <div class="buy-band">
+      <div>
+        <h2>Ready to start?</h2>
+        <p>Station + 6 powerbanks + Stripe integration: £399.99</p>
+      </div>
+      <a href="station.html">Buy now</a>
     </div>
-
-        <div class="faq">
-      <h2>Am I responsible for any maintanence?</h2>
-      <p>We take care of all of the maintanance, we want our service to be only benefits & no hassle!  .</p>
-    </div>
-
-    <a href="index.html" class="back">← Back to Home</a>
   </main>
+
+  <footer>
+    &copy; 2026 BATTERY BAR · UK supplier of powerbank rental stations · Orders &amp; support: <a href="mailto:Yasser@batterybar.co.uk">Yasser@batterybar.co.uk</a>
+  </footer>
+
+<script>
+(function () {
+  /* ═══════════════════════════════════════════════════════════
+     SETTINGS
+     ═══════════════════════════════════════════════════════════ */
+  var SHOP = {
+    email: 'Yasser@batterybar.co.uk',   // shown only for existing orders
+    buyPage: 'station.html'
+  };
+
+  // Optional AI answers. Leave as '' to use the built-in answers below.
+  // To switch on, deploy chatbot-worker.js to Cloudflare and paste its URL here,
+  // e.g. 'https://batterybar-chat.yourname.workers.dev'. If the AI is ever
+  // unreachable, the bot falls back to the built-in answers automatically.
+  var AI_ENDPOINT = '';
+
+  /* ═══════════════════════════════════════════════════════════
+     KNOWLEDGE BASE
+     One list feeds both the chatbot and the FAQ list on this page.
+     - keys:  words/phrases that trigger the answer (phrases score higher)
+              prefix with ~ for a weak hint (counts for less)
+     - cat:   buying | earning | station   (which FAQ list it appears in)
+     - cta:   true adds a "Buy now" button under the chatbot answer
+     - {{EMAIL}} is replaced with SHOP.email
+     If you change facts here and use AI mode, update the same facts
+     in chatbot-worker.js too.
+     ═══════════════════════════════════════════════════════════ */
+  var KB = [
+    {
+      id: 'price', cat: 'buying', cta: true,
+      q: 'How much does a station cost?',
+      keys: ['price', 'pricing', 'cost', 'costs', '399', 'how much is', 'how much does a station', 'expensive', 'cheap', 'afford', '~how much'],
+      a: 'A Battery Bar station is <b>£399.99</b>. That includes the 6-slot station, 6 powerbanks and set-up of card payments into your own Stripe business account.'
+    },
+    {
+      id: 'included', cat: 'buying', cta: true,
+      q: "What's included?",
+      keys: ['included', 'include', 'in the box', 'what do i get', 'what you get', 'comes with', 'come with', 'kit', 'package', 'bundle', 'contents'],
+      a: 'Every £399.99 order includes:<ul><li><b>1 × Battery Bar station</b> with 6 rental slots, a contactless card reader and a customisable screen</li><li><b>6 × powerbanks</b> with built-in USB-C and Lightning cables</li><li><b>Stripe integration</b>, so rental payments go straight into your own Stripe business account</li></ul>'
+    },
+    {
+      id: 'buy', cat: 'buying', cta: true,
+      q: 'How do I buy a station?',
+      keys: ['buy', 'purchase', 'order', 'checkout', 'check out', 'sign up', 'get one', 'get a station', 'payment method', 'pay by card'],
+      a: 'Go to the <a href="station.html">station page</a> and press <b>Buy now</b>. Checkout is handled securely by Stripe, and you pay by card. Want more than one? Set the quantity at checkout.'
+    },
+    {
+      id: 'stripe-account', cat: 'earning',
+      q: 'Do I need a Stripe account?',
+      keys: ['need a stripe', 'stripe account', 'dont have stripe', 'have a stripe', 'set up stripe', 'stripe fee', 'stripe fees', 'card fees', 'transaction fee', 'transaction fees', 'fees', 'stripe'],
+      a: "Yes. Rentals pay into your own Stripe business account. If you don't have one yet, it's free to create at <a href=\"https://stripe.com/gb\" target=\"_blank\" rel=\"noopener\">stripe.com</a>. Stripe charges its standard card fees on each rental."
+    },
+    {
+      id: 'payouts', cat: 'earning',
+      q: 'How do I get paid?',
+      keys: ['get paid', 'paid', 'payout', 'payouts', 'my money', 'where does the money', 'receive', 'bank', 'bank account', 'integration', 'stripe'],
+      a: 'Rental payments go straight into <b>your own Stripe business account</b>. Stripe then pays out to your bank account on its normal payout schedule. You can see every payment in your Stripe dashboard as well as ours.'
+    },
+    {
+      id: 'earnings', cat: 'earning', cta: true,
+      q: 'How much can I earn?',
+      keys: ['earn', 'earning', 'earnings', 'make money', 'money can i make', 'profit', 'profitable', 'income', 'revenue', 'worth it', 'passive'],
+      a: 'Customers typically pay <b>£2–4 per rental</b>, and the average rental lasts around 90 minutes. What you earn depends on how busy your venues are. For example, 3 rentals a day at £3 is about <b>£270 a month</b> per station, before Stripe fees and any venue share. Try the <a href="station.html#calculator">earnings calculator</a> with your own numbers.'
+    },
+    {
+      id: 'payback', cat: 'earning', cta: true,
+      q: 'How quickly will a station pay for itself?',
+      keys: ['payback', 'pay back', 'pay for itself', 'make my money back', 'money back', 'recoup', 'break even', 'breakeven', 'roi', 'return on investment', 'how quickly'],
+      a: 'At £3 a rental, a £399.99 station pays for itself after about <b>134 rentals</b>, roughly 6–7 weeks at 3 rentals a day (before card fees and any venue share). Busier venues get there faster. These figures are illustrative, not a guarantee.'
+    },
+    {
+      id: 'returns', cat: 'buying',
+      q: 'Can I return a station or get a refund?',
+      // CHECK: wording follows your draft operator terms (no change-of-mind returns after dispatch).
+      keys: ['refund', 'refunds', 'return it', 'returns', 'send back', 'send it back', 'cancel', 'cancellation', 'change my mind', 'get my money back', 'my money back', 'money back guarantee'],
+      a: "Stations are sold to businesses, so change-of-mind returns aren't available once an order has been dispatched. If you need to cancel before dispatch, email <a href=\"mailto:{{EMAIL}}\">{{EMAIL}}</a> with your order number. Anything faulty is covered by the 6-month warranty."
+    },
+    {
+      id: 'warranty', cat: 'station',
+      q: 'Is there a warranty?',
+      keys: ['warranty', 'guarantee', 'guaranteed', 'broken', 'faulty', 'fault', 'breaks', 'break down', 'stops working', 'repair', 'defect', 'maintenance', 'maintain', 'spare parts', 'replacement'],
+      a: 'Yes. Every station comes with a <b>6-month return-to-base warranty</b> from delivery, covering defects in materials and workmanship. If something is faulty, email <a href="mailto:{{EMAIL}}">{{EMAIL}}</a> with your order number and we\'ll repair or replace it. After the warranty, repairs, spare parts and replacement powerbanks are available to buy.'
+    },
+    {
+      id: 'delivery', cat: 'buying',
+      q: 'Where do you deliver, and how long does it take?',
+      // CHECK: add your dispatch time and whether delivery is free.
+      keys: ['delivery', 'deliver', 'shipping', 'ship', 'dispatch', 'dispatched', 'arrive', 'postage', 'courier', 'tracking', 'delivery cost', 'cost of delivery', 'price of delivery', 'delivery price', 'delivery charge', 'free delivery', 'when will i get', 'ireland', 'abroad', 'international', 'outside uk', 'europe', '~how long'],
+      a: "We deliver to UK mainland addresses. Your station is dispatched once payment has cleared, and its set-up instructions come with it."
+    },
+    {
+      id: 'setup', cat: 'station',
+      q: 'Is it hard to set up?',
+      keys: ['set up', 'setup', 'install', 'installation', 'installing', 'configure', 'technical', 'easy', 'hard', 'difficult', 'complicated', 'mount', 'wall'],
+      a: "No, it's plug-and-play. We set up the Stripe integration for your account; you place the station at your venue and plug it in. Written set-up instructions come with every station, and we'll help remotely with first set-up if you need it."
+    },
+    {
+      id: 'power', cat: 'station',
+      q: 'What does the station need to run?',
+      // CHECK: if you supply the M2M SIM (or the buyer must), say so here.
+      keys: ['power', 'plug', 'socket', 'mains', 'electricity', 'wifi', 'wi fi', 'internet', 'signal', 'sim', 'sim card', 'm2m', '4g', 'mobile data', 'data', 'connection', 'network', 'electric', 'offline'],
+      a: "A standard mains socket and an internet connection. The station connects to the venue's Wi-Fi, which is the preferred option. Where there's no Wi-Fi, it can run on mobile data using an M2M SIM instead."
+    },
+    {
+      id: 'venues', cat: 'earning',
+      q: 'Where can I put a station?',
+      keys: ['where', 'venue', 'venues', 'location', 'locations', 'put it', 'place it', 'bar', 'pub', 'restaurant', 'gym', 'hotel', 'event', 'festival', 'shop', 'club', 'outdoor', 'outdoors', 'outside'],
+      a: 'Anywhere indoors with good footfall: bars, pubs, restaurants, gyms, hotels, shopping centres and event venues. It needs a dry, ventilated spot near a mains socket. You choose and agree your own venues, so those deals are yours.'
+    },
+    {
+      id: 'venue-deal', cat: 'earning',
+      q: 'What do venues pay?',
+      keys: ['venue pay', 'venues pay', 'cost the venue', 'free for the venue', 'free for venues', 'venue owner', 'convince', 'pitch', 'commission', 'revenue share', 'share with', 'split with', 'landlord'],
+      a: "That's up to you. The usual pitch is that the station is free for the venue: customers stay longer, and staff don't have to charge phones behind the bar. If you want to offer the venue a share of rental income, that's agreed between you and them."
+    },
+    {
+      id: 'how-it-works', cat: 'station',
+      q: 'How does renting work for customers?',
+      keys: ['how does it work', 'how it works', 'how does renting work', 'customers pay', 'customer pay', 'rent', 'renting', 'rental price', 'tap', 'contactless', 'deposit', 'card reader', 'no app'],
+      a: "Customers press <b>Start</b> on the station and tap their contactless card, and a powerbank pops out. A small deposit is held at the start; when the powerbank comes back, they're only charged for the time used and the rest of the hold is released. No app or sign-up needed."
+    },
+    {
+      id: 'theft', cat: 'station',
+      q: 'What stops people keeping the powerbanks?',
+      keys: ['stolen', 'steal', 'theft', 'thief', 'keep', 'not returned', 'dont return', 'never return', 'lost', 'take the powerbank', 'taken', 'run off'],
+      a: "Every rental starts with a deposit hold on the customer's card. If the powerbank isn't returned, the customer is charged the full deposit."
+    },
+    {
+      id: 'dashboard', cat: 'station',
+      q: 'Can I track rentals and revenue?',
+      keys: ['dashboard', 'track', 'monitor', 'app', 'stats', 'statistics', 'report', 'reports', 'see my rentals', 'remotely', 'online', 'battery level', 'health'],
+      a: "Yes. The operator dashboard shows rentals, revenue and station health in real time, from anywhere. Payments also show up in your Stripe dashboard."
+    },
+    {
+      id: 'screen', cat: 'station',
+      q: 'Can I put my own images on the screen?',
+      keys: ['screen', 'display', 'advert', 'adverts', 'advertising', 'ads', 'logo', 'branding', 'brand', 'custom', 'customise', 'customize', 'images', 'promo', 'promos', 'video'],
+      a: "Yes, the screen is fully customisable. Send us the images you'd like shown (your branding, venue promos or adverts) and we'll put them on your station."
+    },
+    {
+      id: 'phones', cat: 'station',
+      q: 'Which phones can the powerbanks charge?',
+      keys: ['iphone', 'android', 'samsung', 'pixel', 'phone', 'phones', 'compatible', 'compatibility', 'cable', 'cables', 'usb c', 'lightning', 'capacity', 'mah', 'how much charge', 'full charge'],
+      a: 'Almost all modern phones. Every powerbank has built-in USB-C and Lightning cables, and can charge one phone up to 100%.'
+    },
+    {
+      id: 'wireless', cat: 'station',
+      q: 'Do the powerbanks charge wirelessly?',
+      keys: ['wireless', 'wirelessly', 'wireless charging', 'qi', 'magsafe', 'charging pad'],
+      a: 'No, they charge by cable. Every powerbank has built-in USB-C and Lightning cables, which covers almost all modern phones.'
+    },
+    {
+      id: 'duration', cat: 'station',
+      q: 'How long do rentals last?',
+      keys: ['how long do rentals', 'how long does a rental', 'rental last', 'rentals last', 'average rental', '90 minutes', 'duration', 'how long do customers'],
+      a: 'The average rental lasts around 90 minutes, which also keeps customers in the venue for longer.'
+    },
+    {
+      id: 'quantity', cat: 'buying', cta: true,
+      q: 'Can I buy more than one station?',
+      keys: ['more than one', 'multiple', 'several', 'bulk', 'quantity', 'how many', 'discount', 'discounts', 'promo code', 'coupon', 'wholesale', 'fleet', 'two stations'],
+      a: 'Yes. Set the quantity at checkout, and each station comes with its own 6 powerbanks. Newsletter subscribers get 5% off their first order.'
+    },
+    {
+      id: 'who', cat: 'buying',
+      q: 'Who can buy a station?',
+      keys: ['who can', 'anyone', 'individual', 'business', 'company', 'limited company', 'sole trader', 'experience', 'beginner', 'first business', 'side hustle', 'no experience'],
+      a: "Anyone buying for business purposes, from first-time operators to venue owners and existing vending businesses. No technical experience needed. We currently deliver to UK mainland addresses."
+    },
+    {
+      id: 'contact', cat: 'buying',
+      q: 'Can I speak to someone?',
+      keys: ['speak', 'talk', 'call', 'phone number', 'contact', 'email', 'human', 'real person', 'someone', 'whatsapp', 'sales', 'demo', 'meeting', 'visit', 'agent', 'enquiry', 'enquire'],
+      a: "We keep things simple: no sales calls or demos. Everything you need to decide is on this page and the <a href=\"station.html\">station page</a>, so ask me anything else about buying or running a station. Already ordered? Email <a href=\"mailto:{{EMAIL}}\">{{EMAIL}}</a> with your order number."
+    }
+  ];
+
+  var GREETING = "Hi! I can answer questions about buying and running a Battery Bar station: price, what's included, earnings, getting paid, delivery and more. What would you like to know?";
+  var FALLBACK = "I'm not sure about that one. Try rephrasing, or tap one of the questions below.";
+  var STARTERS = ['included', 'payouts', 'earnings', 'warranty', 'delivery', 'buy'];
+  var CTA_HTML = '<a class="msg-cta" href="' + SHOP.buyPage + '">Buy now · £399.99</a>';
+
+  /* ═══════════════════════════════════════════════════════════
+     MATCHING
+     ═══════════════════════════════════════════════════════════ */
+  function norm(s) {
+    return String(s).toLowerCase()
+      .replace(/[’']/g, '')
+      .replace(/[^a-z0-9£\s-]/g, ' ')
+      .replace(/-/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+  function stem(w) { return (w.length > 3 && /s$/.test(w) && !/ss$/.test(w)) ? w.slice(0, -1) : w; }
+  function lev(a, b) {
+    if (Math.abs(a.length - b.length) > 1) return 2;
+    var prev = [], cur, i, j;
+    for (j = 0; j <= b.length; j++) prev[j] = j;
+    for (i = 1; i <= a.length; i++) {
+      cur = [i];
+      for (j = 1; j <= b.length; j++) {
+        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      }
+      prev = cur;
+    }
+    return prev[b.length];
+  }
+
+  // Pre-process keys once
+  KB.forEach(function (e) {
+    var seen = {};
+    e._keys = [];
+    e.keys.forEach(function (k) {
+      var weak = k.charAt(0) === '~';
+      var n = norm(weak ? k.slice(1) : k);
+      var key = { text: n, phrase: n.indexOf(' ') !== -1, stem: stem(n), w: weak ? 1 : (n.indexOf(' ') !== -1 ? 3 : 2) };
+      var id = key.phrase ? key.text : key.stem;      // 'venue' and 'venues' count once
+      if (!seen[id]) { seen[id] = true; e._keys.push(key); }
+    });
+  });
+
+  function match(text) {
+    var q = norm(text);
+    var padded = ' ' + q + ' ';
+    var tokens = q.split(' ').map(stem);
+    var best = null, bestScore = 0;
+    KB.forEach(function (e) {
+      var s = 0;
+      e._keys.forEach(function (k) {
+        if (k.phrase) {
+          if (padded.indexOf(' ' + k.text + ' ') !== -1) s += k.w;
+        } else if (tokens.indexOf(k.stem) !== -1) {
+          s += k.w;
+        } else if (k.stem.length >= 6) {
+          // tolerate one-letter typos in longer words, e.g. "warrenty"
+          for (var i = 0; i < tokens.length; i++) {
+            if (tokens[i].length >= 6 && lev(tokens[i], k.stem) === 1) { s += k.w; break; }
+          }
+        }
+      });
+      if (s > bestScore) { bestScore = s; best = e; }
+    });
+    return bestScore >= 2 ? best : null;
+  }
+
+  function fill(html) { return html.replace(/\{\{EMAIL\}\}/g, SHOP.email); }
+
+  function localAnswer(text) {
+    var q = norm(text);
+    var e = match(text);
+    if (e) return { id: e.id, html: fill(e.a) + (e.cta ? CTA_HTML : '') };
+    if (/^(hi|hello|hey|hiya|yo|sup|good (morning|afternoon|evening))\b/.test(q)) {
+      return { id: 'greeting', html: GREETING };
+    }
+    if (/\b(thanks|thank you|thank u|cheers|ta|perfect|brilliant|great|ok|okay|cool|nice)\b/.test(q)) {
+      return { id: 'thanks', html: "You're welcome! Anything else you'd like to know?" };
+    }
+    return { id: 'unmatched', html: FALLBACK };
+  }
+
+  /* ═══════════════════════════════════════════════════════════
+     CHAT UI
+     ═══════════════════════════════════════════════════════════ */
+  var log = document.getElementById('chatLog');
+  var chips = document.getElementById('chips');
+  var form = document.getElementById('chatForm');
+  var input = document.getElementById('chatInput');
+  var history = [];          // for AI mode: [{role, content}]
+  var asked = {};            // KB ids already answered
+  var busy = false;
+
+  function byId(id) { for (var i = 0; i < KB.length; i++) if (KB[i].id === id) return KB[i]; return null; }
+  function plain(html) { var d = document.createElement('div'); d.innerHTML = html; return d.textContent.trim(); }
+
+  function addMsg(who, content, opts) {
+    var el = document.createElement('div');
+    el.className = 'msg ' + who + (opts && opts.ai ? ' ai' : '');
+    if (who === 'bot' && !(opts && opts.ai)) el.innerHTML = content;   // our own trusted HTML
+    else el.textContent = content;                                     // visitor or AI text: never HTML
+    log.appendChild(el);
+    log.scrollTop = log.scrollHeight;
+    return el;
+  }
+  function showTyping() {
+    var el = document.createElement('div');
+    el.className = 'msg bot typing';
+    el.innerHTML = '<i></i><i></i><i></i>';
+    log.appendChild(el);
+    log.scrollTop = log.scrollHeight;
+    return el;
+  }
+  function renderChips() {
+    chips.innerHTML = '';
+    var ids = STARTERS.concat(KB.map(function (e) { return e.id; }));
+    var shown = 0, seen = {};
+    for (var i = 0; i < ids.length && shown < 4; i++) {
+      var id = ids[i];
+      if (seen[id] || asked[id]) continue;
+      seen[id] = true;
+      var e = byId(id);
+      if (!e) continue;
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip';
+      b.textContent = e.q;
+      b.addEventListener('click', (function (q) { return function () { ask(q); }; })(e.q));
+      chips.appendChild(b);
+      shown++;
+    }
+  }
+  function track(topic) {
+    // Sends only the topic id (never the visitor's words) so GA shows what people ask about.
+    if (typeof gtag === 'function') gtag('event', 'chatbot_question', { topic: topic });
+  }
+
+  function askAI(text) {
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 15000);
+    return fetch(AI_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ messages: history.slice(-10) }),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function (r) {
+      clearTimeout(timer);
+      if (!r.ok) throw new Error('AI ' + r.status);
+      return r.json();
+    }).then(function (d) {
+      if (!d || !d.reply) throw new Error('empty');
+      return d.reply;
+    });
+  }
+
+  function ask(text) {
+    text = String(text || '').trim();
+    if (!text || busy) return;
+    busy = true;
+    addMsg('user', text);
+    history.push({ role: 'user', content: text });
+    input.value = '';
+    var typing = showTyping();
+    var local = localAnswer(text);
+    if (local.id !== 'unmatched' && local.id !== 'greeting' && local.id !== 'thanks') asked[local.id] = true;
+    track(local.id);
+
+    function finishLocal() {
+      typing.remove();
+      addMsg('bot', local.html);
+      history.push({ role: 'assistant', content: plain(local.html) });
+      renderChips();
+      busy = false;
+    }
+
+    if (AI_ENDPOINT) {
+      askAI(text).then(function (reply) {
+        typing.remove();
+        var el = addMsg('bot', reply, { ai: true });
+        if (/\bbuy\b|£399/i.test(reply)) {
+          var a = document.createElement('a');
+          a.className = 'msg-cta'; a.href = SHOP.buyPage; a.textContent = 'Buy now · £399.99';
+          el.appendChild(a);
+        }
+        history.push({ role: 'assistant', content: reply });
+        renderChips();
+        busy = false;
+      }).catch(finishLocal);
+    } else {
+      setTimeout(finishLocal, 450 + Math.min(text.length * 8, 450));
+    }
+  }
+
+  form.addEventListener('submit', function (ev) { ev.preventDefault(); ask(input.value); });
+
+  addMsg('bot', GREETING);
+  renderChips();
+
+  /* ═══════════════════════════════════════════════════════════
+     FAQ LIST (rendered from the same knowledge base)
+     ═══════════════════════════════════════════════════════════ */
+  KB.forEach(function (e) {
+    var box = document.getElementById('faq-' + e.cat);
+    if (!box) return;
+    var d = document.createElement('details');
+    d.className = 'faq';
+    var s = document.createElement('summary');
+    s.textContent = e.q;
+    var a = document.createElement('div');
+    a.className = 'faq-a';
+    a.innerHTML = fill(e.a);
+    d.appendChild(s); d.appendChild(a);
+    box.appendChild(d);
+  });
+
+  // Exposed for testing in the browser console: BBChat.match('how do i get paid').id
+  window.BBChat = { match: match, answer: localAnswer };
+})();
+</script>
 </body>
 </html>
