@@ -19,6 +19,8 @@
     header { background: #000; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 999; }
     header h1 { color: white; font-weight: bold; display: flex; align-items: center; gap: 10px; font-size: 2.5em; }
     nav a { color: #00ff5e; margin-left: 20px; text-decoration: none; font-weight: bold; }
+    nav a.nav-buy { background: #00ff5e; color: #000; padding: 8px 20px; border-radius: 30px; white-space: nowrap; }
+    nav a.nav-buy:hover { background: #00e053; }
     section { padding: 80px 20px; }
     .white { background: white; color: black; }
     .dark { background: #111; }
@@ -315,9 +317,9 @@
   <header>
     <h1><img src="header.png" alt="Battery Bar Logo" style="width: 400px; height: auto;"></h1>
     <nav>
-      <a href="faqs.html">FAQ's</a>
+      <a href="faqs.html">FAQs</a>
       <a href="#operator">Become an Operator</a>
-      <a href="#contact">Contact Us</a>
+      <a href="station.html" class="nav-buy">Buy a Station</a>
     </nav>
   </header>
 
@@ -328,7 +330,7 @@
       <div class="hero-text">
         <h2 class="section-title" style="font-size: 3em;">BATTERY BAR</h2>
         <p style="font-size: 1.5em;"> UK supplier of Powerbank rental stations - start your own network today and build your own income stream.</p>
-        <a href="#contact" class="btn" style="padding: 10px 20px; margin: 20px auto 0; display: block; width: fit-content;">CONTACT US</a>
+        <a href="station.html" class="btn" style="padding: 14px 32px; margin: 20px auto 0; display: block; width: fit-content;">BUY A STATION – £399.99</a>
       </div>
       <div class="hero-image">
         <img src="machine.png" alt="Battery Bar Machine" />
@@ -373,7 +375,7 @@
       <div>
         <div class="icon-box">⏳</div>
         <h3>More time spent in your venue</h3>
-        <p>An average Battery Box user will rent the device for 90 minutes...</p>
+        <p>An average Battery Bar user will rent the device for 90 minutes...</p>
       </div>
       <div>
         <div class="icon-box">💼</div>
@@ -470,18 +472,18 @@
         <div style="display:flex; flex-wrap:wrap; gap:0; justify-content:center; counter-reset: op-steps;">
           <div style="flex:1 1 200px; max-width:240px; text-align:center; padding:0 20px; position:relative;">
             <div style="width:52px; height:52px; background:#00ff5e; color:#000; border-radius:50%; font-size:1.4em; font-weight:bold; display:flex; align-items:center; justify-content:center; margin:0 auto 16px;">1</div>
-            <h4 style="font-weight:bold; text-transform:uppercase; font-size:0.9em; margin-bottom:8px;">Apply to Join</h4>
-            <p style="font-size:0.85em; color:#888;">Fill out the enquiry form below and tell us about your plan.</p>
+            <h4 style="font-weight:bold; text-transform:uppercase; font-size:0.9em; margin-bottom:8px;">Buy Online</h4>
+            <p style="font-size:0.85em; color:#888;">Order your station(s) online in a couple of minutes: £399.99 each.</p>
           </div>
           <div style="flex:1 1 200px; max-width:240px; text-align:center; padding:0 20px;">
             <div style="width:52px; height:52px; background:#00ff5e; color:#000; border-radius:50%; font-size:1.4em; font-weight:bold; display:flex; align-items:center; justify-content:center; margin:0 auto 16px;">2</div>
             <h4 style="font-weight:bold; text-transform:uppercase; font-size:0.9em; margin-bottom:8px;">Get Your Station(s)</h4>
-            <p style="font-size:0.85em; color:#888;">We supply and set up your Battery Bar hardware, ready to deploy.</p>
+            <p style="font-size:0.85em; color:#888;">We connect your station to your Stripe business account and ship it, ready to deploy.</p>
           </div>
           <div style="flex:1 1 200px; max-width:240px; text-align:center; padding:0 20px;">
             <div style="width:52px; height:52px; background:#00ff5e; color:#000; border-radius:50%; font-size:1.4em; font-weight:bold; display:flex; align-items:center; justify-content:center; margin:0 auto 16px;">3</div>
             <h4 style="font-weight:bold; text-transform:uppercase; font-size:0.9em; margin-bottom:8px;">Place &amp; Earn</h4>
-            <p style="font-size:0.85em; color:#888;">Install at your chosen venues. Revenue is tracked and paid automatically.</p>
+            <p style="font-size:0.85em; color:#888;">Install at your chosen venues. Every rental pays straight into your own Stripe account.</p>
           </div>
           <div style="flex:1 1 200px; max-width:240px; text-align:center; padding:0 20px;">
             <div style="width:52px; height:52px; background:#00ff5e; color:#000; border-radius:50%; font-size:1.4em; font-weight:bold; display:flex; align-items:center; justify-content:center; margin:0 auto 16px;">4</div>
@@ -493,7 +495,7 @@
 
       <!-- CTA -->
       <div class="operator-cta" style="justify-content:center;">
-        <a href="#contact" class="btn-op-primary">ENQUIRE NOW</a>
+        <a href="station.html" class="btn-op-primary">BUY NOW</a>
         <a href="faqs.html" class="btn-op-secondary">READ THE FAQ</a>
       </div>
 
@@ -501,62 +503,24 @@
   </section>
   <!-- ══ END OPERATOR SECTION ══ -->
 
-  <!-- NEXT STEPS -->
-  <section class="white">
+  <!-- BUY CTA (replaces the old Next Steps + contact form) -->
+  <section class="white" id="buy">
     <div class="steps-wrapper">
       <div class="graphic-bar"></div>
       <div class="steps-content" style="display: flex; flex-direction: column; align-items: center; text-align: center;">
-        <h2 class="section-title">NEXT STEPS?</h2>
-        <div class="grid-3" style="justify-content: center; text-align: center; gap: 60px;">
-          <div>
-            <div class="icon-box">📞</div>
-            <h3>Contact Us</h3>
-            <p>Leave us a message with your name and business details...</p>
-          </div>
-          <div>
-            <div class="icon-box">⚙️</div>
-            <h3>We Come Set It Up</h3>
-            <p>We will agree a date and time to set up your free Battery Bar...</p>
-          </div>
-          <div>
-            <div class="icon-box">🔌</div>
-            <h3>Keep Us Plugged In</h3>
-            <p>All we ask is you keep us plugged in and accessible to customers.</p>
-          </div>
-        </div>
+        <h2 class="section-title">GET STARTED TODAY.</h2>
+        <p style="font-size: 1.2em; max-width: 620px;">One Battery Bar station, six powerbanks and card payments straight into your own Stripe business account.</p>
+        <p style="font-size: 3em; font-weight: bold; line-height: 1; margin-top: 24px;">£399.99</p>
+        <a href="station.html" class="btn" style="padding: 16px 44px; font-size: 1.05em;">BUY NOW</a>
+        <p style="margin-top: 26px; color: #555; font-size: 0.95em;">Got a question? <a href="faqs.html" style="color: #000; font-weight: bold;">Ask our FAQ assistant</a> for an instant answer.</p>
       </div>
       <div class="graphic-bar"></div>
     </div>
   </section>
 
-  <!-- CONTACT -->
-  <section class="dark" id="contact">
-    <h2 class="section-title">GET STARTED TODAY.</h2>
-    <p style="text-align: center; max-width: 600px; margin: 0 auto 20px; font-size: 1.1em;">Would you like a Battery Bar at your venue, or interested in becoming an operator? Fill out your details below and we'll be in touch.</p>
-    <p style="text-align: center; margin: 0 auto 30px; font-size: 0.95em; color: #aaa;">Or reach us directly: <a href="mailto:Yasser@batterybar.co.uk" style="color:#00ff5e; text-decoration:none; font-weight:bold;">Yasser@batterybar.co.uk</a> &nbsp;|&nbsp; <a href="tel:+447881622070" style="color:#00ff5e; text-decoration:none; font-weight:bold;">+44 7881 622070</a></p>
-    <form action="https://formspree.io/f/xgvzbjlw" method="POST">
-      <label>
-        Your email:
-        <input type="email" name="email">
-      </label>
-      <label>
-        I am interested in: &nbsp;
-        <select name="interest" style="width:100%; padding:12px; margin-bottom:20px; border:1px solid #444; background:#000; color:#fff;">
-          <option value="venue">Adding a Battery Bar to my venue</option>
-          <option value="operator">Becoming an operator</option>
-          <option value="other">Something else</option>
-        </select>
-      </label>
-      <label>
-        Your message:
-        <textarea name="message"></textarea>
-      </label>
-      <button class="btn green" type="submit">SEND MESSAGE</button>
-    </form>
-  </section>
-
   <footer>
-    &copy; 2025 BATTERY BAR - Fast, Free & Convenient Phone Charging Station For Venues. All rights reserved.
+    &copy; 2026 BATTERY BAR - Fast, Free & Convenient Phone Charging Station For Venues. All rights reserved.<br>
+    Orders &amp; support: <a href="mailto:Yasser@batterybar.co.uk" style="color:#00ff5e; text-decoration:none;">Yasser@batterybar.co.uk</a>
   </footer>
 
   <!-- NEWSLETTER POPUP -->
